@@ -8,6 +8,8 @@
     { "pattern": "www.shade4827.net", "custom_domain": true },
   ],
   "assets": {
+    // pnpm build copies the Cloudflare Vite plugin output here so
+    // `wrangler deploy` keeps working until Workers Builds uses `cf deploy`.
     "directory": "./dist",
     "not_found_handling": "single-page-application",
   },

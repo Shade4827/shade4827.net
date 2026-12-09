@@ -43,3 +43,9 @@ __screenshots__/
 .dev.vars
 
 .pnpm-store
+
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
+.cloudflare/

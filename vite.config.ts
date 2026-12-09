@@ -1,6 +1,8 @@
 import { fileURLToPath, URL } from 'node:url'
 
+import { cloudflare } from '@cloudflare/vite-plugin'
 import { defineConfig, lazyPlugins } from 'vite-plus'
+import { syncDistForWrangler } from './scripts/sync-dist'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import tailwindcss from '@tailwindcss/vite'
@@ -74,7 +76,22 @@ export default defineConfig({
       },
     ],
   },
-  plugins: lazyPlugins(() => [vue(), vueDevTools(), tailwindcss()]),
+  plugins: lazyPlugins(() => [
+    vue(),
+    vueDevTools(),
+    tailwindcss(),
+    cloudflare(),
+    {
+      name: 'sync-dist-for-wrangler',
+      apply: 'build',
+      async closeBundle() {
+        // cf build sets this and still needs to read Build Output after Vite exits.
+        if (process.env.CLOUDFLARE_VITE_FORCE_BUILD_OUTPUT === 'true') return
+        if (process.env.WORKERS_CI !== '1') return
+        await syncDistForWrangler({ removeBuildOutput: true })
+      },
+    },
+  ]),
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
