@@ -8,7 +8,7 @@
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vp preview",
     "preview:deploy": "cf previews deploy",
-    "build-only": "cf build && vpx ./scripts/sync-dist.ts",
+    "build-only": "vpx ./scripts/build.ts",
     "type-check": "vue-tsc --build",
     "lint": "vp lint . --fix",
     "format": "vp fmt src/",

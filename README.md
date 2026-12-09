@@ -11,7 +11,7 @@ pnpm build
 pnpm exec cf deploy --dry-run
 ```
 
-`pnpm dev` は `cf dev`、`pnpm build` は型チェックと `cf build` です。`cf build` は Vite+ のビルドを実行し、Build Output を `.cloudflare/output/v1/` に書き出します。続けてその静的ファイルを `dist/` へコピーします。Workers Builds がまだ `wrangler deploy` を使う間、`wrangler.jsonc` の `assets.directory` がこの `dist/` を参照します。`pnpm preview` はビルド済みファイルのローカルプレビューです。
+`pnpm dev` は `cf dev`、`pnpm build` は型チェックと `cf build` です。`cf build` は Vite+ のビルドを実行し、Build Output を `.cloudflare/output/v1/` に書き出します。続けてその静的ファイルを `dist/` へコピーします。`pnpm build -- --mode <mode>` の追加引数は `cf build` に渡します。Workers Builds（`WORKERS_CI=1`）では、検証が終わったあと `.cloudflare/output` を削除します。残っていると `wrangler preview` と `wrangler deploy` が別の設定を読むとして停止するためです。`wrangler.jsonc` の `assets.directory` は `dist/` を参照します。`pnpm preview` はビルド済みファイルのローカルプレビューです。
 
 本番への反映は `pnpm deploy`（`cf deploy`）です。初回は `cf auth login` が必要です。ブランチのプレビューは `pnpm preview:deploy`（`cf previews deploy`）です。
 
