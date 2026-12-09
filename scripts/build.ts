@@ -1,6 +1,11 @@
 import { spawnSync } from 'node:child_process'
+import { createRequire } from 'node:module'
+import { dirname, join } from 'node:path'
 
 import { syncDistForWrangler } from './sync-dist'
+
+const require = createRequire(import.meta.url)
+const cfBin = join(dirname(require.resolve('cf/package.json')), 'bin', 'cf')
 
 const cfArgs = ['build']
 
@@ -24,7 +29,9 @@ for (let index = 0; index < process.argv.length; index += 1) {
   throw new Error(`Unsupported build argument ${arg}. cf build only accepts --mode.`)
 }
 
-const result = spawnSync('cf', cfArgs, { stdio: 'inherit' })
+// node_modules/.bin/cf is a .cmd shim on Windows. spawnSync cannot run it
+// without a shell, so invoke the package entry with the current Node binary.
+const result = spawnSync(process.execPath, [cfBin, ...cfArgs], { stdio: 'inherit' })
 if (result.error) {
   console.error(result.error.message)
   process.exit(1)
