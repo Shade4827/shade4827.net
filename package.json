@@ -4,25 +4,29 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vp dev",
+    "dev": "cf dev",
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vp preview",
-    "build-only": "vp build",
+    "preview:deploy": "cf previews deploy",
+    "build-only": "cf build && vpx ./scripts/sync-dist.ts",
     "type-check": "vue-tsc --build",
     "lint": "vp lint . --fix",
     "format": "vp fmt src/",
-    "prepare": "vp config"
+    "prepare": "vp config",
+    "deploy": "cf deploy"
   },
   "dependencies": {
     "vue": "^3.5.45",
     "vue-material-design-icons": "^5.4.0"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "@tsconfig/node24": "^24.0.6",
     "@types/node": "^24.19.2",
     "@vitejs/plugin-vue": "^6.0.11",
     "@vue/tsconfig": "^0.9.1",
+    "cf": "^1.0.0",
     "jiti": "^2.7.0",
     "npm-run-all2": "^9.0.4",
     "tailwindcss": "^4.3.5",
