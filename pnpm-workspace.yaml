@@ -1,9 +1,9 @@
 catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8000
   vite-plus: 1.7.0
-onlyBuiltDependencies:
-  - esbuild
-  - workerd
+allowBuilds:
+  esbuild: true
+  workerd: true
 overrides:
   vite@*: 'catalog:'
   # Stay on Babel 7. The 7.29.0 copy pulled in by Vue DevTools is missing
@@ -13,11 +13,9 @@ overrides:
   '@babel/helper-compilation-targets': ^7.29.13
   browserslist: ^4.29.6
   baseline-browser-mapping: ^2.11.38
-# Transitive Vue DevTools packages still declare a Vite 7 peer range.
-# They run against the Vite+ core alias (Vite 8.3.8). pnpm <12.17 silences
-# that with allowedVersions; see vite-plus migrate-rules.
-peerDependencyRules:
-  allowedVersions:
-    vite-plugin-inspect>vite: '*'
-    vite-dev-rpc>vite: '*'
-    vite-hot-client>vite: '*'
+  # Transitive Vue DevTools packages still declare a Vite 7 peer range.
+  # They run against the Vite+ core alias (Vite 8.3.8). pnpm 12.17+ widens
+  # that peer with :peer overrides; see vite-plus migrate-rules.
+  'vite-plugin-inspect>vite:peer': '*'
+  'vite-dev-rpc>vite:peer': '*'
+  'vite-hot-client>vite:peer': '*'
