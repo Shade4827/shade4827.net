@@ -2,6 +2,11 @@
 
 Vite+ の Vue SPA を、Cloudflare Workers の静的アセットとして配信しています。設定は `cloudflare.config.ts` です。
 
+## 必要な環境
+
+- Node.js 26.15.1（`.nvmrc` と `package.json` の `engines.node`）
+- pnpm 12.31.0（`package.json` の `packageManager`）
+
 ## コマンド
 
 ```sh
@@ -18,6 +23,8 @@ pnpm exec cf deploy --dry-run
 ## Workers Builds
 
 Git 連携のビルド設定は Cloudflare ダッシュボードにあり、このリポジトリからは変更できません。Workers & Pages で Worker `shade4827-net` を開き、Settings > Build を次のように更新してください。
+
+Workers Builds の既定は Node.js 24.22.1 と pnpm 9.10.0 です。このリポジトリは `.nvmrc` で Node.js 26.15.1 を、`package.json` の `packageManager` で pnpm 12.31.0 を指定します。ダッシュボードのビルド変数に `NODE_VERSION` や `PNPM_VERSION` がある場合は、削除するか同じバージョンに合わせてください。`packageManager` は `PNPM_VERSION` より優先されます。
 
 | 設定               | 変更後                           |
 | ------------------ | -------------------------------- |
